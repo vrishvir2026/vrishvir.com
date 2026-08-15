@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vrishvir Pharmaceuticals — Xalclav 625 & Cartimatrik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,450;9..144,550;9..144,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FAF9F4;
+    --paper: #FFFFFE;
+    --ink: #14261F;
+    --ink-soft: #3E4F47;
+    --primary: #1D5C4B;
+    --primary-dark: #123D32;
+    --accent: #C08A3E;
+    --accent-soft: #E8DEC7;
+    --sand: #EFEAdb;
+    --line: #DCD5C0;
+    --white: #FFFFFF;
+    --radius: 2px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,h2,h3{
+    font-family: 'Fraunces', serif;
+    font-weight: 550;
+    margin: 0;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  a{ color: inherit; text-decoration: none; }
+  img{ max-width: 100%; display:block; }
+
+  .wrap{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .eyebrow{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width: 22px; height: 1px;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(250,249,244,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content: space-between;
+    padding: 18px 0;
+  }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand svg{ width:34px; height:34px; flex-shrink:0; }
+  .brand-text{ display:flex; flex-direction:column; line-height:1.1; }
+  .brand-text .name{
+    font-family:'Fraunces', serif; font-weight:600; font-size:17px;
+    letter-spacing: 0.03em; text-transform: uppercase;
+  }
+  .brand-text .sub{
+    font-family:'IBM Plex Mono', monospace; font-size:10px;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft);
+  }
+
+  nav.links{ display:flex; gap:32px; align-items:center; }
+  nav.links a{
+    font-size: 14px; color: var(--ink-soft); position:relative;
+    padding: 4px 0;
+  }
+  nav.links a::after{
+    content:""; position:absolute; left:0; right:0; bottom:-2px; height:1px;
+    background: var(--primary); transform: scaleX(0); transform-origin:left;
+    transition: transform .25s ease;
+  }
+  nav.links a:hover::after{ transform: scaleX(1); }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Sans', sans-serif; font-weight:500; font-size:14px;
+    padding: 12px 22px; border-radius: var(--radius);
+    border: 1px solid var(--primary);
+    cursor:pointer; transition: all .2s ease;
+  }
+  .btn-primary{ background: var(--primary); color: var(--white); }
+  .btn-primary:hover{ background: var(--primary-dark); border-color: var(--primary-dark); }
+  .btn-ghost{ background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn-ghost:hover{ border-color: var(--primary); color: var(--primary); }
+
+  .hamburger{ display:none; background:none; border:none; cursor:pointer; padding:6px; }
+  .hamburger span{ display:block; width:22px; height:2px; background:var(--ink); margin:5px 0; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: 88px 0 110px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero .wrap{
+    display:grid; grid-template-columns: 1.05fr 0.95fr; gap: 64px; align-items:center;
+  }
+  .hero h1{
+    font-size: clamp(34px, 4.6vw, 56px);
+    line-height: 1.06;
+    margin: 20px 0 22px;
+  }
+  .hero h1 em{
+    font-style: italic; color: var(--primary);
+  }
+  .hero p.lead{
+    font-size: 17px; color: var(--ink-soft); max-width: 480px; margin-bottom: 34px;
+  }
+  .hero .ctas{ display:flex; gap: 14px; flex-wrap:wrap; }
+
+  .stat-row{
+    display:flex; gap: 40px; margin-top: 56px; flex-wrap: wrap;
+  }
+  .stat-row .stat .num{
+    font-family:'Fraunces', serif; font-size: 28px; font-weight:600; color: var(--primary-dark);
+  }
+  .stat-row .stat .label{
+    font-family:'IBM Plex Mono', monospace; font-size: 11px; letter-spacing:.08em;
+    text-transform:uppercase; color: var(--ink-soft); margin-top: 4px;
+  }
+
+  /* ---------- SIGNATURE: Certificate of Analysis card ---------- */
+  .coa-wrap{ position: relative; display:flex; justify-content:center; }
+  .coa{
+    background: var(--paper);
+    border: 1px solid var(--line);
+    width: 100%; max-width: 380px;
+    padding: 28px 26px 24px;
+    box-shadow: 0 24px 60px -20px rgba(20,38,31,0.28);
+    transform: rotate(1.4deg);
+    transition: transform .4s ease;
+    position: relative;
+  }
+  .coa:hover{ transform: rotate(0deg) translateY(-4px); }
+  .coa-head{
+    display:flex; justify-content: space-between; align-items:flex-start;
+    border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 16px;
+  }
+  .coa-head .title{
+    font-family:'IBM Plex Mono', monospace; font-size: 11px; letter-spacing:.1em;
+    text-transform:uppercase; color: var(--primary);
+  }
+  .coa-head .no{
+    font-family:'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-soft); text-align:right;
+  }
+  .coa .product{
+    font-family:'Fraunces', serif; font-size: 19px; font-weight:550; margin-bottom: 4px;
+  }
+  .coa .product-sub{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color: var(--ink-soft); margin-bottom:16px;
+  }
+  table.coa-table{ width:100%; border-collapse: collapse; font-size: 12.5px; }
+  table.coa-table th{
+    text-align:left; font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:10px;
+    letter-spacing:.06em; text-transform:uppercase; color: var(--ink-soft);
+    padding: 6px 4px; border-bottom: 1px solid var(--line);
+  }
+  table.coa-table td{
+    padding: 8px 4px; border-bottom: 1px dashed var(--line); vertical-align:top;
+  }
+  table.coa-table td.pass{ color: var(--primary-dark); font-weight:500; }
+  .coa-foot{
+    display:flex; justify-content: space-between; align-items:center; margin-top: 18px;
+  }
+  .coa-foot .signed{
+    font-family:'IBM Plex Mono', monospace; font-size: 10px; color: var(--ink-soft); line-height:1.5;
+  }
+  .seal{
+    width: 62px; height: 62px; border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    display:flex; align-items:center; justify-content:center;
+    transform: rotate(-8deg);
+    position: relative;
+    flex-shrink:0;
+  }
+  .seal::before{
+    content:""; position:absolute; inset:5px; border: 1px dashed var(--accent);
+    border-radius:50%;
+  }
+  .seal span{
+    font-family:'IBM Plex Mono', monospace; font-size: 8.5px; letter-spacing:.05em;
+    color: var(--accent); text-transform:uppercase; text-align:center; font-weight:500;
+  }
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{ padding: 96px 0; }
+  section.on-paper{ background: var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .section-head{ max-width: 620px; margin-bottom: 52px; }
+  .section-head h2{ font-size: clamp(28px, 3.4vw, 38px); margin-top: 14px; }
+  .section-head p{ color: var(--ink-soft); margin-top: 14px; font-size: 15.5px; }
+
+  .reveal{ opacity:0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform: translateY(0); }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns: 1.2fr 0.8fr; gap: 64px; align-items:start; }
+  .about-grid p{ color: var(--ink-soft); margin-top: 16px; font-size: 15.5px; }
+  .fact-list{ list-style:none; margin: 28px 0 0; padding:0; border-top:1px solid var(--line); }
+  .fact-list li{
+    display:flex; justify-content:space-between; padding: 14px 0; border-bottom: 1px solid var(--line);
+    font-family:'IBM Plex Mono', monospace; font-size: 12.5px;
+  }
+  .fact-list li span:first-child{ color: var(--ink-soft); }
+  .fact-list li span:last-child{ color: var(--primary-dark); font-weight:500; }
+
+  /* ---------- PRODUCTS ---------- */
+  .prod-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--line); border:1px solid var(--line); }
+  .prod-card{
+    background: var(--bg); padding: 32px 28px; transition: background .25s ease;
+  }
+  .prod-card:hover{ background: var(--paper); }
+  .prod-card svg{ width:28px; height:28px; color: var(--primary); margin-bottom: 18px; }
+  .prod-card h3{ font-size: 18px; margin-bottom: 8px; }
+  .prod-card p{ color: var(--ink-soft); font-size: 14px; margin:0; }
+
+  /* ---------- QUALITY ---------- */
+  .quality-wrap{ display:grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items:center; }
+  .badge-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .badge{
+    border: 1px solid var(--line); background: var(--bg);
+    padding: 22px 18px; text-align:center;
+  }
+  .badge .mark{
+    font-family:'Fraunces', serif; font-weight:600; font-size: 15px; color: var(--primary-dark);
+  }
+  .badge .desc{ font-family:'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--ink-soft); margin-top:6px; letter-spacing:.03em; }
+  .quality-wrap p{ color: var(--ink-soft); font-size:15.5px; margin-top:14px; }
+
+  /* ---------- MANUFACTURING STATS ---------- */
+  .mfg-strip{
+    display:grid; grid-template-columns: repeat(4,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .mfg-strip .cell{
+    padding: 40px 28px; border-left: 1px solid var(--line);
+  }
+  .mfg-strip .cell:first-child{ border-left:none; }
+  .mfg-strip .cell .num{ font-family:'Fraunces', serif; font-size: 34px; font-weight:600; color: var(--primary-dark); }
+  .mfg-strip .cell .label{ font-family:'IBM Plex Mono', monospace; font-size: 11px; letter-spacing:.06em; text-transform:uppercase; color: var(--ink-soft); margin-top:8px; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .contact-info .line{ margin-bottom: 22px; }
+  .contact-info .k{ font-family:'IBM Plex Mono', monospace; font-size: 11px; letter-spacing:.08em; text-transform:uppercase; color: var(--primary); }
+  .contact-info .v{ font-size: 15.5px; margin-top: 4px; color: var(--ink-soft); }
+
+  form.contact-form{ display:flex; flex-direction:column; gap: 16px; }
+  form.contact-form label{ font-family:'IBM Plex Mono', monospace; font-size: 11px; letter-spacing:.06em; text-transform:uppercase; color: var(--ink-soft); margin-bottom:6px; display:block; }
+  form.contact-form input, form.contact-form textarea{
+    width:100%; border: 1px solid var(--line); background: var(--paper); padding: 12px 14px;
+    font-family:'IBM Plex Sans', sans-serif; font-size: 14px; color: var(--ink); border-radius: var(--radius);
+  }
+  form.contact-form input:focus, form.contact-form textarea:focus{
+    outline: none; border-color: var(--primary);
+  }
+  form.contact-form textarea{ resize: vertical; min-height: 100px; }
+  .form-note{ font-size:12px; color: var(--ink-soft); margin-top:4px; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ padding: 48px 0 32px; }
+  footer .wrap{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 18px; }
+  footer .fbrand{ font-family:'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-soft); letter-spacing:.04em; }
+  footer nav{ display:flex; gap: 22px; }
+  footer nav a{ font-size: 13px; color: var(--ink-soft); }
+  footer nav a:hover{ color: var(--primary); }
+
+  :focus-visible{ outline: 2px solid var(--primary); outline-offset: 2px; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px){
+    nav.links{ display:none; }
+    .hamburger{ display:block; }
+    .hero .wrap{ grid-template-columns: 1fr; }
+    .coa-wrap{ margin-top: 40px; }
+    .about-grid, .quality-wrap, .contact-grid{ grid-template-columns: 1fr; gap: 40px; }
+    .prod-grid{ grid-template-columns: 1fr 1fr; }
+    .mfg-strip{ grid-template-columns: 1fr 1fr; }
+    .mfg-strip .cell:nth-child(3){ border-left:none; }
+  }
+  @media (max-width: 560px){
+    .wrap{ padding: 0 20px; }
+    .prod-grid{ grid-template-columns: 1fr; }
+    .mfg-strip{ grid-template-columns: 1fr 1fr; }
+    .stat-row{ gap: 26px; }
+    section{ padding: 64px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="17" y="4" width="6" height="32" fill="#1D5C4B"/>
+        <rect x="4" y="17" width="32" height="6" fill="#1D5C4B"/>
+        <circle cx="20" cy="20" r="3.4" fill="#C08A3E"/>
+      </svg>
+      <div class="brand-text">
+        <span class="name">Vrishvir</span>
+        <span class="sub">Pharmaceuticals</span>
+      </div>
+    </div>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#quality">Quality</a>
+      <a href="#manufacturing">Manufacturing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn btn-primary" style="display:none" id="navCta">Partner With Us</a>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Marketed by Vrishvir · Manufactured Under GMP-ISO</div>
+      <h1>Brands built for the <em>prescription pad</em>, not the shelf.</h1>
+      <p class="lead">Vrishvir Pharmaceuticals is a pharmaceutical marketing company — we build and promote our own registered brands across antibiotics, orthopaedic care and nutraceuticals, manufactured by WHO-GMP & ISO certified third-party partners.</p>
+      <div class="ctas">
+        <a href="#portfolio" class="btn btn-primary">View Our Brands</a>
+        <a href="#contact" class="btn btn-ghost">Request a Partnership</a>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><div class="num">2</div><div class="label">Registered Trademarks</div></div>
+        <div class="stat"><div class="num">3</div><div class="label">Therapeutic Ranges</div></div>
+        <div class="stat"><div class="num">GMP · ISO</div><div class="label">Certified Manufacturing Partners</div></div>
+      </div>
+    </div>
+
+    <div class="coa-wrap">
+      <div class="coa">
+        <div class="coa-head">
+          <div class="title">Product Specification</div>
+          <div class="no">Brand: Xalclav 625</div>
+        </div>
+        <div class="product">Amoxicillin & Clavulanate Tablets</div>
+        <div class="product-sub">Registered Trademark · Vrishvir Pharmaceuticals</div>
+        <table class="coa-table">
+          <thead>
+            <tr><th>Composition</th><th>Strength</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Amoxicillin Trihydrate</td><td>500mg</td><td class="pass">Complies</td></tr>
+            <tr><td>Clavulanic Acid</td><td>125mg</td><td class="pass">Complies</td></tr>
+            <tr><td>Manufacturing</td><td>WHO-GMP Partner</td><td class="pass">Certified</td></tr>
+            <tr><td>Category</td><td>Antibiotic Range</td><td class="pass">Prescription</td></tr>
+          </tbody>
+        </table>
+        <div class="coa-foot">
+          <div class="signed">Registered Trademark<br>Vrishvir Pharmaceuticals</div>
+          <div class="seal"><span>TM<br>Registered</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="on-paper reveal">
+  <div class="wrap about-grid">
+    <div>
+      <div class="eyebrow">About Us</div>
+      <h2>Built on the doctor's trust, first.</h2>
+      <p>Vrishvir Pharmaceuticals is a pharmaceutical marketing company. We own and promote our registered brands — an antibiotic range and an orthopaedic-nutraceutical range — while manufacturing is handled by WHO-GMP and ISO certified third-party partners, so quality is never a variable we compromise on.</p>
+      <p>Our go-to-market starts with the doctor: the physician who prescribes, the retail chemist who dispenses, and the wholesaler or CFA who keeps the supply chain moving in between.</p>
+    </div>
+    <ul class="fact-list">
+      <li><span>Business Model</span><span>Pharma Marketing Company</span></li>
+      <li><span>Manufacturing</span><span>WHO-GMP · ISO Certified Partners</span></li>
+      <li><span>Registered Brands</span><span>2 Trademarks</span></li>
+      <li><span>Primary Customer</span><span>Prescribing Doctors</span></li>
+      <li><span>Trade Channel</span><span>Retail → Wholesaler / CFA</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="portfolio" class="reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Portfolio</div>
+      <h2>Two registered brands. Built to be prescribed.</h2>
+      <p>Our current range spans antibiotics and orthopaedic-nutraceutical care, with more formulations in development across the same therapeutic lines.</p>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0 32px 0">
+    <div class="prod-grid" style="grid-template-columns: 1fr 1fr;">
+      <div class="prod-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3h6v4l4 12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2l4-12V3Z"/><line x1="8" y1="13" x2="16" y2="13"/></svg>
+        <h3>Xalclav 625</h3>
+        <p style="margin-bottom:10px;">Antibiotic Range · Registered Trademark</p>
+        <p>Amoxicillin Trihydrate 500mg + Clavulanic Acid 125mg</p>
+      </div>
+      <div class="prod-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>
+        <h3>Cartimatrik</h3>
+        <p style="margin-bottom:10px;">Orthopaedic & Arthritis Care · Registered Trademark</p>
+        <p>Glucosamine Sulphate 750mg + Chondroitin Sulphate 400mg + Collagen 20mg + Aflapin 50mg + Bioavailable Curcumin 125mg + Sodium Hyaluronic Acid 40mg (oral grade) + Vitamin D3 500IU + Vitamin C 20mg</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quality" class="on-paper reveal">
+  <div class="wrap quality-wrap">
+    <div class="badge-grid">
+      <div class="badge"><div class="mark">WHO-GMP</div><div class="desc">Manufacturing Partner</div></div>
+      <div class="badge"><div class="mark">ISO 9001:2015</div><div class="desc">Manufacturing Partner</div></div>
+      <div class="badge"><div class="mark">2 Brands</div><div class="desc">Registered Trademarks</div></div>
+      <div class="badge"><div class="mark">Doctor-First</div><div class="desc">Go-To-Market</div></div>
+    </div>
+    <div>
+      <div class="eyebrow">Quality & Certifications</div>
+      <h2>Quality we don't compromise on, even at arm's length.</h2>
+      <p>We don't run our own manufacturing floor — and we treat that as a reason to be more careful, not less. Every formulation we market is produced exclusively by WHO-GMP and ISO 9001:2015 certified third-party manufacturers, so the standard behind Xalclav 625 and Cartimatrik is the same one a self-owned facility would be held to.</p>
+    </div>
+  </div>
+</section>
+
+<section id="manufacturing" class="reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">How We Work</div>
+      <h2>We build the brand. Certified partners build the product.</h2>
+    </div>
+  </div>
+  <div class="mfg-strip">
+    <div class="cell"><div class="num">2</div><div class="label">Registered Brands In Market</div></div>
+    <div class="cell"><div class="num">3</div><div class="label">Therapeutic Ranges</div></div>
+    <div class="cell"><div class="num">GMP / ISO</div><div class="label">Certified Mfg. Partners</div></div>
+    <div class="cell"><div class="num" style="font-size:20px;">Dr → Retail → CFA</div><div class="label">Trade Channel</div></div>
+  </div>
+</section>
+
+<section id="contact" class="on-paper reveal">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <div class="eyebrow">Contact</div>
+      <h2 style="margin-bottom:28px;">Let's talk brands & distribution.</h2>
+      <div class="line"><div class="k">Business Enquiries</div><div class="v">vrishvir@gmail.com</div></div>
+      <div class="line"><div class="k">For Doctors</div><div class="v">Product literature and samples available on request.</div></div>
+      <div class="line"><div class="k">For Retail & Wholesale / CFA</div><div class="v">Stockist and distribution enquiries welcome.</div></div>
+    </div>
+    <form class="contact-form" onsubmit="return false;">
+      <div>
+        <label for="fname">Full Name</label>
+        <input id="fname" type="text" placeholder="Your name" required>
+      </div>
+      <div>
+        <label for="fcompany">Company</label>
+        <input id="fcompany" type="text" placeholder="Distributor / hospital / pharmacy">
+      </div>
+      <div>
+        <label for="femail">Email</label>
+        <input id="femail" type="email" placeholder="you@company.com" required>
+      </div>
+      <div>
+        <label for="fmsg">Message</label>
+        <textarea id="fmsg" placeholder="Tell us what you're looking for"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Send Enquiry</button>
+      <div class="form-note">This form is a static placeholder — connect it to your email or CRM to go live.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">© 2026 Vrishvir Pharmaceuticals Pvt. Ltd.</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#quality">Quality</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r=>io.observe(r));
+
+  // Mobile menu (simple: toggles a full links list under nav on small screens)
+  const hamburger = document.getElementById('hamburger');
+  let menuOpen = false;
+  let mobileNav;
+  hamburger.addEventListener('click', ()=>{
+    menuOpen = !menuOpen;
+    if(menuOpen){
+      mobileNav = document.createElement('div');
+      mobileNav.style.cssText = 'position:fixed;inset:0;top:71px;background:var(--bg);z-index:40;display:flex;flex-direction:column;padding:24px 32px;gap:22px;';
+      ['About #about','Portfolio #portfolio','Quality #quality','Manufacturing #manufacturing','Contact #contact'].forEach(item=>{
+        const [label, href] = item.split(' ');
+        const a = document.createElement('a');
+        a.href = href; a.textContent = label;
+        a.style.cssText = 'font-family:IBM Plex Sans, sans-serif; font-size:18px; color:var(--ink);';
+        a.addEventListener('click', ()=>{ mobileNav.remove(); menuOpen=false; });
+        mobileNav.appendChild(a);
+      });
+      document.body.appendChild(mobileNav);
+    } else if(mobileNav){
+      mobileNav.remove();
+    }
+  });
+</script>
+
+</body>
+</html>
